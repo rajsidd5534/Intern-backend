@@ -7,8 +7,10 @@ const {
     getUsers
 } = require("../controllers/userController");
 
+// Create User
 router.post("/", createUser);
 
+// Get All Users
 router.get("/", getUsers);
 
 module.exports = router;

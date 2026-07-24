@@ -2,6 +2,7 @@ const User = require("../models/user");
 
 // Create User
 const createUser = async (req, res) => {
+
     try {
 
         const user = new User({
@@ -35,6 +36,7 @@ const createUser = async (req, res) => {
         });
 
     }
+
 };
 
 // Get All Users

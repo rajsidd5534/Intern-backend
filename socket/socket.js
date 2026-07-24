@@ -1,0 +1,56 @@
+const liveUsers = [];
+
+const socketHandler = (io) => {
+
+    io.on("connection", (socket) => {
+
+        console.log("User Connected:", socket.id);
+
+        socket.emit("live_users_list", liveUsers);
+
+        socket.on("join_live_users", (user) => {
+
+            socket.join("live_users");
+
+            const existingUser = liveUsers.find(
+                (u) => u.socketId === socket.id
+            );
+
+            if (!existingUser) {
+
+                liveUsers.push({
+                    socketId: socket.id,
+                    name: user.name,
+                    email: user.email
+                });
+
+            }
+
+            console.log("Joined Room:", socket.id);
+            console.log(liveUsers);
+
+            io.to("live_users").emit("live_users_list", liveUsers);
+
+        });
+
+        socket.on("disconnect", () => {
+
+            const index = liveUsers.findIndex(
+                (u) => u.socketId === socket.id
+            );
+
+            if (index !== -1) {
+                liveUsers.splice(index, 1);
+            }
+
+            io.to("live_users").emit("live_users_list", liveUsers);
+
+            console.log("User Disconnected:", socket.id);
+
+        });
+
+    });
+
+};
+
+module.exports = socketHandler;
