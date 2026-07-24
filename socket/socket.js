@@ -12,24 +12,26 @@ const socketHandler = (io) => {
 
             socket.join("live_users");
 
-            const existingUser = liveUsers.find(
-                (u) => u.socketId === socket.id
+            // Remove old entry if same email already exists
+            const oldUserIndex = liveUsers.findIndex(
+                (u) => u.email === user.email
             );
 
-            if (!existingUser) {
-
-                liveUsers.push({
-                    socketId: socket.id,
-                    name: user.name,
-                    email: user.email
-                });
-
+            if (oldUserIndex !== -1) {
+                liveUsers.splice(oldUserIndex, 1);
             }
+
+            // Add current socket
+            liveUsers.push({
+                socketId: socket.id,
+                name: user.name,
+                email: user.email
+            });
 
             console.log("Joined Room:", socket.id);
             console.log(liveUsers);
 
-            io.to("live_users").emit("live_users_list", liveUsers);
+            io.emit("live_users_list", liveUsers);
 
         });
 
@@ -43,9 +45,10 @@ const socketHandler = (io) => {
                 liveUsers.splice(index, 1);
             }
 
-            io.to("live_users").emit("live_users_list", liveUsers);
-
             console.log("User Disconnected:", socket.id);
+            console.log(liveUsers);
+
+            io.emit("live_users_list", liveUsers);
 
         });
 
