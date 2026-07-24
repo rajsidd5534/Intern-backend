@@ -4,12 +4,14 @@ const userSchema = new mongoose.Schema(
   {
     firstName: {
       type: String,
-      required: true
+      required: true,
+      match: [/^[A-Za-z\s]+$/, "First Name should contain only alphabets"]
     },
 
     lastName: {
       type: String,
-      required: true
+      required: true,
+      match: [/^[A-Za-z\s]+$/, "Last Name should contain only alphabets"]
     },
 
     mobile: {
@@ -32,17 +34,20 @@ const userSchema = new mongoose.Schema(
 
       city: {
         type: String,
-        required: true
+        required: true,
+        match: [/^[A-Za-z\s]+$/, "City should contain only alphabets"]
       },
 
       state: {
         type: String,
-        required: true
+        required: true,
+        match: [/^[A-Za-z\s]+$/, "State should contain only alphabets"]
       },
 
       country: {
         type: String,
-        required: true
+        required: true,
+        match: [/^[A-Za-z\s]+$/, "Country should contain only alphabets"]
       }
     },
 
